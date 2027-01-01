@@ -9,9 +9,9 @@
 <meta property="og:description" content="Bot WhatsApp dan media sosial Ren.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gwejh.indo.dev">
-<meta property="og:image" content="https://gwejh.indo.dev/profile.jpg?v=9">
+<meta property="og:image" content="https://gwejh.indo.dev/profile.jpg?v=10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="/profile.jpg?v=9">
+<link rel="icon" href="/profile.jpg?v=10">
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}
 body{margin:0;min-height:100svh;background:radial-gradient(560px 360px at 50% -60px,rgba(167,139,250,.32),transparent 68%),radial-gradient(420px 300px at 110% 78%,rgba(217,70,239,.10),transparent 70%),#0a0910;color:#eef1f3;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px 18px}
@@ -44,14 +44,26 @@ body.light{color:#241f31;background:radial-gradient(560px 360px at 50% -60px,rgb
 body.light p{color:#6d647c}body.light a{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.55));border-color:rgba(124,93,190,.22);box-shadow:0 12px 26px rgba(80,60,130,.14),inset 0 1px 0 #fff}
 body.light .sub{color:#7b718c}body.light footer{color:#8a7fa0}
 body.light .mark{color:#5b21b6;border-color:rgba(91,33,182,.45);background:linear-gradient(145deg,#ede9fe,#ddd6fe)}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}
+main{position:relative;z-index:1}
+.photo{border:2px solid transparent;background:linear-gradient(#111,#111) padding-box,conic-gradient(from var(--a,0deg),#c4b5fd,#f0abfc,#67e8f9,#c4b5fd) border-box;animation:float 5s ease-in-out infinite,ring 7s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ring{to{--a:360deg}}
+h1{background:linear-gradient(90deg,#fff,#c4b5fd,#f0abfc,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease infinite}
+@keyframes shine{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+body.light h1{background-image:linear-gradient(90deg,#241f31,#7c3aed,#db2777,#241f31)}
+a{overflow:hidden}
+a::after{content:'';position:absolute;inset:0;background:radial-gradient(180px circle at var(--x,50%) var(--y,50%),rgba(196,181,253,.22),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+a:hover::after{opacity:1}
 @media(max-width:380px){h1{font-size:36px}.photo{width:92px;height:92px}}
 </style>
 </head>
 <body>
+<canvas id="stars"></canvas>
 <main>
 <button id="theme" type="button" aria-label="Ganti tema">☾</button>
 <section class="top">
-<img class="photo" src="/profile.jpg?v=9" alt="pp">
+<img class="photo" src="/profile.jpg?v=10" alt="pp">
 <h1>RenDev</h1>
 <p>Inilah my gwejh</p>
 </section>
@@ -69,6 +81,11 @@ body.light .mark{color:#5b21b6;border-color:rgba(91,33,182,.45);background:linea
 const b=document.getElementById('theme');
 if(localStorage.gwejhTheme?localStorage.gwejhTheme==='light':matchMedia('(prefers-color-scheme: light)').matches){document.body.classList.add('light');b.textContent='☀'}
 b.onclick=()=>{const light=document.body.classList.toggle('light');b.textContent=light?'☀':'☾';localStorage.gwejhTheme=light?'light':'dark'};
+const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,pts=[];
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+.3,s:Math.random()*.25+.05}))}
+size();addEventListener('resize',size);
+(function draw(){x.clearRect(0,0,w,h);x.fillStyle='rgba(196,181,253,.8)';for(const p of pts){x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y-=p.s;if(p.y<0)p.y=h}requestAnimationFrame(draw)})();
+document.querySelectorAll('a').forEach(a=>{a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');a.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')})});
 </script>
 </body>
 </html>
